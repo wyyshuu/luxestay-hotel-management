@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Building, Plus, AlertCircle, RefreshCw } from 'lucide-react';
@@ -6,7 +5,7 @@ import HotelCard from './HotelCard';
 import { openCreateModal } from '../store/uiSlice';
 import { fetchHotels, resetFilters } from '../store/hotelSlice';
 
-const HOTELS_PER_PAGE = 6;
+const HOTELS_PER_PAGE = 5;
 
 export default function HotelGrid() {
   const dispatch = useDispatch();
@@ -79,7 +78,13 @@ export default function HotelGrid() {
           }
           className="btn-primary"
         >
-          {isFiltered ? 'Clear Filters' : 'Add First Hotel'}
+          {isFiltered ? (
+            'Clear Filters'
+          ) : (
+            <>
+              <Plus size={16} /> Add First Hotel
+            </>
+          )}
         </button>
       </div>
     );
